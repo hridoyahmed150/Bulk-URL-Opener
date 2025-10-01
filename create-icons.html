@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Extension Icons</title>
+    <style>
+        .icon-container {
+            display: inline-block;
+            margin: 20px;
+            text-align: center;
+        }
+        .icon {
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .icon-16 { width: 16px; height: 16px; font-size: 8px; }
+        .icon-48 { width: 48px; height: 48px; font-size: 20px; }
+        .icon-128 { width: 128px; height: 128px; font-size: 48px; }
+    </style>
+</head>
+<body>
+    <h2>Right-click each icon and "Save image as..." to save as PNG</h2>
+    
+    <div class="icon-container">
+        <div class="icon icon-16">↗</div>
+        <p>icon-16.png</p>
+    </div>
+    
+    <div class="icon-container">
+        <div class="icon icon-48">↗</div>
+        <p>icon-48.png</p>
+    </div>
+    
+    <div class="icon-container">
+        <div class="icon icon-128">↗</div>
+        <p>icon-128.png</p>
+    </div>
+    
+    <h3>Instructions:</h3>
+    <p>1. Open this file in your browser</p>
+    <p>2. Right-click on each colored square</p>
+    <p>3. Select "Save image as..." or take screenshot</p>
+    <p>4. Save with the exact names: icon-16.png, icon-48.png, icon-128.png</p>
+    
+    <canvas id="canvas16" width="16" height="16" style="display:none;"></canvas>
+    <canvas id="canvas48" width="48" height="48" style="display:none;"></canvas>
+    <canvas id="canvas128" width="128" height="128" style="display:none;"></canvas>
+    
+    <script>
+        function createIcon(canvasId, size, fontSize) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#4CAF50');
+            gradient.addColorStop(1, '#2196F3');
+            
+            // Fill background
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${fontSize}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('↗', size/2, size/2);
+        }
+        
+        createIcon('canvas16', 16, 8);
+        createIcon('canvas48', 48, 20);
+        createIcon('canvas128', 128, 48);
+        
+        // Download function
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Add download buttons
+        document.body.innerHTML += `
+            <div style="margin-top: 30px;">
+                <h3>Or click to download directly:</h3>
+                <button onclick="downloadIcon('canvas16', 'icon-16.png')">Download 16x16</button>
+                <button onclick="downloadIcon('canvas48', 'icon-48.png')">Download 48x48</button>
+                <button onclick="downloadIcon('canvas128', 'icon-128.png')">Download 128x128</button>
+            </div>
+        `;
+    </script>
+</body>
+</html>
