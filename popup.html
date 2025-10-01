@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 350px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+        .header {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .status {
+            text-align: center;
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .bulk-section {
+            margin-top: 15px;
+        }
+        .bulk-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        #urlTextarea {
+            width: 100%;
+            height: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        .button-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .format-btn {
+            flex: 1;
+            padding: 10px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .format-btn:hover {
+            background-color: #1976D2;
+        }
+        .open-btn {
+            flex: 2;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .open-btn:hover {
+            background-color: #45a049;
+        }
+        .open-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .instructions {
+            font-size: 11px;
+            color: #666;
+            margin-top: 8px;
+            line-height: 1.3;
+        }
+        .count {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Bulk URL Opener</div>
+    
+    <div class="section">
+        <div class="status">✓ Bulk URL Opener Ready</div>
+    </div>
+    
+    <div class="section bulk-section">
+        <div class="bulk-title">Bulk URL Opener</div>
+        <textarea id="urlTextarea" placeholder="Paste text with URLs - only URLs will be extracted:
+
+Check out https://github.com and www.google.com also visit stackoverflow.com
+
+→ Will become:
+github.com
+www.google.com
+stackoverflow.com"></textarea>
+        <div class="count" id="urlCount">0 URLs detected</div>
+        <div class="button-row">
+            <button id="formatButton" class="format-btn">Clean & Format</button>
+            <button id="openButton" class="open-btn" disabled>Open All URLs</button>
+        </div>
+        <div class="instructions">
+            Paste any text containing URLs - only the URLs will be extracted and formatted. Click "Clean & Format" to extract URLs, or "Open All URLs" to open them.
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
